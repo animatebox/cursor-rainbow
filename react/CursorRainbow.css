@@ -1,0 +1,82 @@
+/**
+ * AnimateBox.dev — Cursor Rainbow
+ * https://animatebox.dev
+ *
+ * Dark solid ground; struck cells paint rainbow hues via inline HSL.
+ */
+
+.ab-cursor-rainbow {
+  --ab-cr-bg: #0b0b0c;
+  --ab-cr-pixel: #ffffff;
+  --ab-cr-text: #ffffff;
+  --ab-cr-radius: 0px;
+  --ab-cr-gap: 0px;
+  --ab-cr-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+  --ab-cr-font-size: 76px;
+  --ab-cr-font-weight: 700;
+  --ab-cr-letter-spacing: -0.03em;
+  --ab-cr-line-height: 1.04;
+  --ab-cr-caption-inset: 12%;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--ab-cr-bg);
+  font-family: var(--ab-cr-font);
+  touch-action: none;
+}
+
+.ab-cursor-rainbow__grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--ab-cr-gap);
+  pointer-events: none;
+}
+
+.ab-cursor-rainbow__cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--ab-cr-pixel);
+  border-radius: var(--ab-cr-radius);
+  opacity: 0;
+}
+
+.ab-cursor-rainbow__caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--ab-cr-caption-inset);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ab-cursor-rainbow[data-ab-invert="false"] .ab-cursor-rainbow__caption {
+  mix-blend-mode: normal;
+}
+
+.ab-cursor-rainbow__caption-text {
+  width: 100%;
+  margin: 0;
+  color: var(--ab-cr-text);
+  font-family: var(--ab-cr-font);
+  font-size: var(--ab-cr-font-size);
+  font-weight: var(--ab-cr-font-weight);
+  letter-spacing: var(--ab-cr-letter-spacing);
+  line-height: var(--ab-cr-line-height);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-cursor-rainbow__cell {
+    transition: none !important;
+  }
+}
